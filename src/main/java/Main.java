@@ -1,4 +1,5 @@
 import java.util.Scanner;
+import java.util.Random;
 
 public class Main {
 
@@ -13,29 +14,45 @@ public class Main {
 
     public static void combat(){
 
+        Random r = new Random();
+
         int enemyHealth = 100;
 
         int playerHealth = 100;
 
+
         while(playerHealth > 0 && enemyHealth > 0){
 
-            System.out.println("Player attacks");
-            enemyHealth = enemyHealth - 10;
-            System.out.println("Enemy health: " + enemyHealth);
+            boolean coinToss = r.nextBoolean();
 
-            if(enemyHealth == 0){
-                System.out.println("Player wins");
-                return;
+            if(coinToss){
+                System.out.println("Player attacks");
+                int playerAttack = r.nextInt(49 + 1);
+                enemyHealth = enemyHealth - playerAttack;
+                System.out.println("Enemy is damaged by " + playerAttack + " points\n");
+
+                System.out.println("Player health: " + playerHealth);
+                System.out.println("Enemy health: " + enemyHealth + "\n");
+
+                if(enemyHealth <= 0){
+                    System.out.println("Player wins");
+                    return;
+                }
             }
 
             System.out.println("Enemy attacks");
-            playerHealth = playerHealth - 10;
-            System.out.println("Player health: " + playerHealth);
+            int enemyAttack = r.nextInt(49 + 1);
+            playerHealth = playerHealth - enemyAttack;
+            System.out.println("Player is damaged by " + enemyAttack + " points\n");
 
-            if(playerHealth == 0){
+            System.out.println("Player health: " + playerHealth);
+            System.out.println("Enemy health: " + enemyHealth + "\n");
+
+            if(playerHealth <= 0){
                 System.out.println("Enemy wins");
                 return;
             }
+
 
         }
     }
