@@ -12,15 +12,38 @@ public class Main {
     }
 
     public static void combat(){
-        System.out.println("Finding enemies...\n");
+
+        int enemyHealth = 100;
+
+        int playerHealth = 100;
+
+        while(playerHealth > 0 && enemyHealth > 0){
+
+            System.out.println("Player attacks");
+            enemyHealth = enemyHealth - 10;
+            System.out.println("Enemy health: " + enemyHealth);
+
+            if(enemyHealth == 0){
+                System.out.println("Player wins");
+                return;
+            }
+
+            System.out.println("Enemy attacks");
+            playerHealth = playerHealth - 10;
+            System.out.println("Player health: " + playerHealth);
+
+            if(playerHealth == 0){
+                System.out.println("Enemy wins");
+                return;
+            }
+
+        }
     }
 
     static void main(){
         System.out.println("Adventure Game");
 
         Scanner scn = new Scanner(System.in);
-
-
 
         mainLoop:
         while(true){
