@@ -3,6 +3,7 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 .kotlin
+repomix-output.xml
 
 ### IntelliJ IDEA ###
 .idea/modules.xml
