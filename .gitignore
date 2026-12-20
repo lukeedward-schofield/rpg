@@ -5,7 +5,8 @@ target/
 .kotlin
 repomix-output.xml
 
-### IntelliJ IDEA ###
+### IntelliJ IDEA ###.
+.idea
 .idea/modules.xml
 .idea/jarRepositories.xml
 .idea/compiler.xml
