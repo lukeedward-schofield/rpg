@@ -2,7 +2,7 @@ import java.util.Scanner;
 import java.util.Random;
 
 public class Main {
-
+    public static Scanner scn = new Scanner(System.in);
 
     public static void adventure(){
         System.out.println("Finding for materials...\n");
@@ -16,43 +16,49 @@ public class Main {
 
         Random r = new Random();
 
-        int enemyHealth = 100;
+        int enemyHealth = 10;
+        int enemyDamage = r.nextInt(1, 5+1);
 
-        int playerHealth = 100;
+        int playerHealth = 10;
+        int playerDamage = r.nextInt(1, 5+1);
 
 
         while(playerHealth > 0 && enemyHealth > 0){
 
-            boolean coinToss = r.nextBoolean();
+                //player chooses a move
+                System.out.print("Choose a move\n1. Attack\n2. Heal\n3. Run\n: ");
+                int playerMove = Integer.parseInt(scn.nextLine());
 
-            if(coinToss){
-                System.out.println("Player attacks");
-                int playerAttack = r.nextInt(49 + 1);
-                enemyHealth = enemyHealth - playerAttack;
-                System.out.println("Enemy is damaged by " + playerAttack + " points\n");
+                switch(playerMove) {
+                    case 1:
+                        System.out.println("\nPlayer deals " + playerDamage + " to enemy");
 
-                System.out.println("Player health: " + playerHealth);
-                System.out.println("Enemy health: " + enemyHealth + "\n");
-
-                if(enemyHealth <= 0){
-                    System.out.println("Player wins");
-                    return;
+                        enemyHealth -= playerDamage;
+                        break;
+                    case 2:
+                        System.out.println("\nPlayer heals, gained 3 health back");
+                        playerHealth += 3;
+                        break;
+                    case 3:
+                        System.out.println("\nPlayer runs away");
+                        return;
+                    default:
+                        return;
                 }
-            }
+                    System.out.println("Enemy attacks deals " + enemyDamage + " to player\n");
+                    playerHealth -= enemyDamage;
 
-            System.out.println("Enemy attacks");
-            int enemyAttack = r.nextInt(49 + 1);
-            playerHealth = playerHealth - enemyAttack;
-            System.out.println("Player is damaged by " + enemyAttack + " points\n");
 
-            System.out.println("Player health: " + playerHealth);
-            System.out.println("Enemy health: " + enemyHealth + "\n");
+                    System.out.println("Player health: " + playerHealth);
+                    System.out.println("Enemy health: " + enemyHealth + "\n");
 
-            if(playerHealth <= 0){
-                System.out.println("Enemy wins");
-                return;
-            }
-
+                    if(playerHealth <= 0){
+                        System.out.println("Enemy Wins\n");
+                        return;
+                    }else if (enemyHealth <= 0){
+                        System.out.println("Player Wins! \n");
+                        return;
+                    }
 
         }
     }
