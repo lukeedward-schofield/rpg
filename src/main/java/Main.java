@@ -6,9 +6,26 @@ import java.util.Random;
 
 public class Main {
     public static Scanner scn = new Scanner(System.in);
+    public static Random random = new Random();
 
-    public static void adventure(){
-        System.out.println("Finding for materials...\n");
+    public static void adventure() throws InterruptedException {
+
+        System.out.println("Adventuring...");
+        // generate random number
+        int waitingTime = random.nextInt(3, 8+1) * 1000;
+        // timeout based on random number
+        Thread.sleep(waitingTime);
+        // pick randomly between random item or combat
+
+        int event = random.nextInt(1, 2+1);
+
+        if(event == 1){
+            combat();
+            return;
+        }
+
+        System.out.println("You found a sword!\n");
+        return;
     }
 
     public static void craft(){
@@ -29,6 +46,7 @@ public class Main {
         while(player.getHealth() > 0){
                 //pla
             // yer chooses a move
+                System.out.println("Enemy encountered!\n");
                 System.out.print("Choose a move\n1. Attack\n2. Heal\n3. Run\n: ");
                 int playerMove = Integer.parseInt(scn.nextLine());
 
@@ -65,7 +83,7 @@ public class Main {
         }
     }
 
-    static void main(){
+    static void main() throws InterruptedException {
         System.out.println("Adventure Game");
 
         Scanner scn = new Scanner(System.in);
