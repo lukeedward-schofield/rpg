@@ -1,3 +1,6 @@
+import models.Enemy;
+import models.Player;
+
 import java.util.Scanner;
 import java.util.Random;
 
@@ -16,28 +19,27 @@ public class Main {
 
         Random r = new Random();
 
-        int enemyHealth = 10;
-        int enemyDamage = r.nextInt(1, 5+1);
+        Player player = new Player();
+        Enemy enemy = new Enemy();
 
-        int playerHealth = 10;
-        int playerDamage = r.nextInt(1, 5+1);
+        int playerDamage = player.attack();
+        int enemyDamage = enemy.attack();
 
 
-        while(playerHealth > 0 && enemyHealth > 0){
-
-                //player chooses a move
+        while(player.getHealth() > 0){
+                //pla
+            // yer chooses a move
                 System.out.print("Choose a move\n1. Attack\n2. Heal\n3. Run\n: ");
                 int playerMove = Integer.parseInt(scn.nextLine());
 
                 switch(playerMove) {
                     case 1:
                         System.out.println("\nPlayer deals " + playerDamage + " to enemy");
-
-                        enemyHealth -= playerDamage;
+                        enemy.takeDamage(playerDamage);
                         break;
                     case 2:
                         System.out.println("\nPlayer heals, gained 3 health back");
-                        playerHealth += 3;
+                        player.heal();
                         break;
                     case 3:
                         System.out.println("\nPlayer runs away");
@@ -46,16 +48,16 @@ public class Main {
                         return;
                 }
                     System.out.println("Enemy attacks deals " + enemyDamage + " to player\n");
-                    playerHealth -= enemyDamage;
+                    player.takeDamage(enemyDamage);
 
 
-                    System.out.println("Player health: " + playerHealth);
-                    System.out.println("Enemy health: " + enemyHealth + "\n");
+                    System.out.println("Player health: " + player.getHealth());
+                    System.out.println("Enemy health: " + enemy.health + "\n");
 
-                    if(playerHealth <= 0){
+                    if(player.getHealth() <= 0){
                         System.out.println("Enemy Wins\n");
                         return;
-                    }else if (enemyHealth <= 0){
+                    }else if (enemy.health <= 0){
                         System.out.println("Player Wins! \n");
                         return;
                     }
