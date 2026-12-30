@@ -77,9 +77,11 @@ public class Game {
         Enemy enemy = new Enemy();
 
         int playerDamage = player.attack();
-        int enemyDamage = enemy.attack();
+//        int enemyDamage = enemy.attack();
+        int enemyDamage = 2;
 
 
+        mainLoop:
         while(player.getHealth() > 0){
             //pla
             // yer chooses a move
@@ -102,6 +104,7 @@ public class Game {
                 default:
                     return;
             }
+
             System.out.println("Enemy attacks deals " + enemyDamage + " to player\n");
             player.takeDamage(enemyDamage);
 
@@ -111,14 +114,30 @@ public class Game {
 
             if(player.getHealth() <= 0){
                 System.out.println("Enemy Wins\n");
+                player.resetHealth();
+
+                return;
+
 
             }else if (enemy.health <= 0){
-                System.out.println("Player Wins! \n");
+                System.out.println("Player Wins!");
+                int experiencePoints = 5;
+                System.out.println("Experience gained: " + experiencePoints + "\n");
+                player.increaseExperience(experiencePoints);
+                System.out.println("Current experience: " + player.getExperience() + " / " + player.getExperienceCap());
+
+                if(player.getExperience() >= player.getExperienceCap()){
+                    player.increaseLevel();
+                    System.out.println("You leveled up!\n");
+                    System.out.println("Current level: " + player.getLevel());
+                }
+
+                player.resetHealth();
+
+                return;
             }
 
-            player.resetHealth();
 
-            return;
 
         }
     }
