@@ -13,6 +13,9 @@ public class Player {
     public int getHealth(){
         return this.health;
     }
+    public void setHealth(int health){
+        this.health = health;
+    }
 
     public int attack(){
         return this.damage;
@@ -26,9 +29,10 @@ public class Player {
         this.health -= damage;
     }
 
-    public void run(){
+    public void run(){}
 
+    public void resetHealth(){
+        setHealth(10);
     }
-
 
 }

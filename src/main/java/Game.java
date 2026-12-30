@@ -11,8 +11,8 @@ public class Game {
     public static Scanner scn = new Scanner(System.in);
     public static Random random = new Random();
     private final Inventory inventory = new Inventory();
-
-
+    private final Player player = new Player();
+    
     public void adventure() throws InterruptedException {
         System.out.println("\nAdventuring...");
         // generate random number
@@ -41,9 +41,6 @@ public class Game {
         if(choice.equals("y".toLowerCase())){
             adventure();
         }
-
-        return;
-
     }
 
     public void craft(){
@@ -73,12 +70,10 @@ public class Game {
 
     }
 
-    public static void combat(){
+    public void combat(){
 
         System.out.println("\nCOMBAT");
-        Random r = new Random();
 
-        Player player = new Player();
         Enemy enemy = new Enemy();
 
         int playerDamage = player.attack();
@@ -116,11 +111,14 @@ public class Game {
 
             if(player.getHealth() <= 0){
                 System.out.println("Enemy Wins\n");
-                return;
+
             }else if (enemy.health <= 0){
                 System.out.println("Player Wins! \n");
-                return;
             }
+
+            player.resetHealth();
+
+            return;
 
         }
     }
