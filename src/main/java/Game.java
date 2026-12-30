@@ -14,7 +14,7 @@ public class Game {
 
 
     public void adventure() throws InterruptedException {
-        System.out.println("Adventuring...");
+        System.out.println("\nAdventuring...");
         // generate random number
         int waitingTime = random.nextInt(3, 8+1) * 1000;
         // timeout based on random number
@@ -23,22 +23,32 @@ public class Game {
 
         int event = random.nextInt(1, 2+1);
 
+        //COMBAT
         if(event == 1){
             combat();
-            return;
+        }else{
+            Weapons[] weaponList = Weapons.values();
+            Weapons randomWeapon = weaponList[random.nextInt(weaponList.length)];
+
+            System.out.println("You found a " + randomWeapon);
+
+            inventory.storeItem(String.valueOf(randomWeapon));
         }
 
-        Weapons[] weaponList = Weapons.values();
-        Weapons randomWeapon = weaponList[random.nextInt(weaponList.length)];
+        System.out.print("Continue adventuring? (y/n): ");
+        String choice = scn.nextLine();
 
-        System.out.println("You found a " + randomWeapon);
+        if(choice.equals("y".toLowerCase())){
+            adventure();
+        }
 
-        inventory.storeItem(String.valueOf(randomWeapon));
+        return;
+
     }
 
     public void craft(){
 
-        System.out.println("Adventure Game");
+        System.out.println("\nCRAFT");
 
         Scanner scn = new Scanner(System.in);
 
@@ -65,6 +75,7 @@ public class Game {
 
     public static void combat(){
 
+        System.out.println("\nCOMBAT");
         Random r = new Random();
 
         Player player = new Player();

@@ -10,13 +10,13 @@ public class Main {
     static void main() throws InterruptedException {
         Game game = new Game();
         
-        System.out.println("Adventure Game");
+        System.out.println("\nAdventure Game");
 
         Scanner scn = new Scanner(System.in);
 
         mainLoop:
         while(true){
-            System.out.print("Choose action\n1. Adventure\n2. Craft\n3. Combat\n4. Exit game\n:");
+            System.out.print("\nChoose action\n1. Adventure\n2. Craft\n3. Combat\n4. Exit game\n:");
             int action = Integer.parseInt(scn.nextLine());
 
             switch(action){

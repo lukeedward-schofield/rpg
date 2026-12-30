@@ -25,7 +25,7 @@ public class Inventory {
 
     public void displayItems(){
         for(String weapon : this.items){
-            System.out.println(weapon + "\n");
+            System.out.println(weapon);
         }
     }
 
